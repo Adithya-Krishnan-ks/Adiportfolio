@@ -1,22 +1,46 @@
 import React from 'react';
-import { Award, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
+import { Award, CheckCircle2, ShieldCheck, Sparkles, GraduationCap, BarChart3, Code2 } from 'lucide-react';
 
 const certs = [
   {
+    title: 'Data Science for Engineers',
+    organization: 'NPTEL',
+    credential: 'Elite + Silver',
+    description: 'Engineering certification covering statistical foundations, linear algebra, optimization, and applied data science workflows.',
+    icon: BarChart3,
+  },
+  {
+    title: 'Advanced R Programming for Data Analytics in Business',
+    organization: 'NPTEL',
+    credential: 'Elite + Silver',
+    description: 'Advanced training in R programming, statistical computing, predictive modeling, and data-driven business analytics.',
+    icon: GraduationCap,
+  },
+  {
+    title: 'Full Stack Open',
+    organization: 'University of Helsinki',
+    credential: '5 ECTS • Grade 5/5',
+    description: 'University-level full-stack development program focused on modern JavaScript, React, Node.js, REST APIs, and automated testing.',
+    icon: Code2,
+  },
+  {
     title: 'Complete Full Stack Web Development Bootcamp',
     organization: 'Udemy',
+    credential: 'Verified Credential',
     description: 'Comprehensive bootcamp covering frontend React, backend Node.js, RESTful APIs, database design, and cloud deployment.',
     icon: Award,
   },
   {
     title: 'Getting Started with Generative AI',
     organization: 'IBM SkillsBuild',
+    credential: 'Verified Credential',
     description: 'Foundational certification on generative AI architecture, large language models, prompt engineering, and ethical AI implementation.',
     icon: Sparkles,
   },
   {
     title: 'Data Science and Analytics',
     organization: 'HP LIFE',
+    credential: 'Verified Credential',
     description: 'Practical training on statistical data analysis, predictive data modeling, visualization, and decision analytics.',
     icon: ShieldCheck,
   },
@@ -71,7 +95,7 @@ export default function Certifications() {
                 <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
                   <div className="flex items-center gap-1.5 text-matrix font-calibri font-bold">
                     <CheckCircle2 className="w-4 h-4 text-matrix" />
-                    Verified Credential
+                    {cert.credential}
                   </div>
                 </div>
 
