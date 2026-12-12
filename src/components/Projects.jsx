@@ -3,6 +3,36 @@ import { FolderGit2, ExternalLink, Github, CheckCircle2 } from 'lucide-react';
 
 const projects = [
   {
+    id: 'ideve',
+    title: 'IDeve',
+    subtitle: 'AI-Powered Fake ID Card Detection System',
+    category: 'AI & ML',
+    stack: ['Python', 'OpenCV', 'EasyOCR', 'Streamlit', 'Supabase'],
+    description: 'A multi-stage AI-powered ID verification system that classifies identity cards as Genuine, Suspicious, or Fake using computer vision, OCR, and explainable validation.',
+    features: [
+      'Multi-stage ID verification system classifying identity cards as Genuine, Suspicious, or Fake',
+      'OpenCV-based image preprocessing, EasyOCR text extraction, and automated identity-field validation',
+      'Supabase PostgreSQL integration for real-time registry verification and identity-status checks',
+      'Explainable decision engine combining OCR, image quality, and card-template validation to identify inconsistencies',
+    ],
+    github: 'https://github.com/Adithya-Krishnan-ks/IDeve',
+  },
+  {
+    id: 'flood-prediction',
+    title: 'Hybrid LSTM Flood Prediction',
+    subtitle: 'Edge AI & Time-Series Neural Network',
+    category: 'AI & ML',
+    stack: ['Python', 'TensorFlow', 'Keras', 'TFLite', 'Pandas'],
+    description: 'A hybrid deep learning model combining real-time IoT sensor streams and meteorological features to forecast urban flood occurrences.',
+    features: [
+      'Sliding-window temporal feature preprocessing',
+      'Multi-input LSTM neural network architecture',
+      'TensorFlow Lite quantization for microcontroller edge deployment',
+      'Integrated with CitySense urban sensor telemetry',
+    ],
+    github: 'https://github.com/Adithya-Krishnan-ks',
+  },
+  {
     id: 'dayflow',
     title: 'Dayflow HRMS',
     subtitle: 'Full-Stack Human Resource Management System',
@@ -33,21 +63,6 @@ const projects = [
     github: 'https://github.com/Adithya-Krishnan-ks/uniREWARDStm',
   },
   {
-    id: 'flood-prediction',
-    title: 'Hybrid LSTM Flood Prediction',
-    subtitle: 'Edge AI & Time-Series Neural Network',
-    category: 'AI & ML',
-    stack: ['Python', 'TensorFlow', 'Keras', 'TFLite', 'Pandas'],
-    description: 'A hybrid deep learning model combining real-time IoT sensor streams and meteorological features to forecast urban flood occurrences.',
-    features: [
-      'Sliding-window temporal feature preprocessing',
-      'Multi-input LSTM neural network architecture',
-      'TensorFlow Lite quantization for microcontroller edge deployment',
-      'Integrated with CitySense urban sensor telemetry',
-    ],
-    github: 'https://github.com/Adithya-Krishnan-ks',
-  },
-  {
     id: 'smart-hospital',
     title: 'Smart Hospital Queue Manager',
     subtitle: 'Live Doctor Queue & Priority Appointment System',
@@ -62,9 +77,24 @@ const projects = [
     ],
     github: 'https://github.com/Adithya-Krishnan-ks/smarthospital',
   },
+  {
+    id: 'pvpdom',
+    title: 'PVP DOM',
+    subtitle: 'Browser-Based Gaming Platform',
+    category: 'Web & Games',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Developed a browser-based gaming platform featuring Tic Tac Toe with Minimax-powered AI, local multiplayer, and multiple difficulty levels. Implemented custom canvas-based glass-shattering animations, glassmorphism UI, and dynamic sound effects using the Web Audio API.',
+    features: [
+      'Tic Tac Toe with Minimax-powered AI and multiple difficulty levels',
+      'Local multiplayer mode for head-to-head browser gameplay',
+      'Custom canvas-based glass-shattering animations and glassmorphism UI',
+      'Dynamic sound effects synthesized using the Web Audio API',
+    ],
+    github: 'https://github.com/Adithya-Krishnan-ks/pvpdom',
+  },
 ];
 
-const categories = ['All', 'Full-Stack', 'AI & ML'];
+const categories = ['All', 'AI & ML', 'Full-Stack', 'Web & Games'];
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -96,15 +126,15 @@ export default function Projects() {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1.5 p-1.5 bg-black/80 border border-matrix/30 self-start rounded-none">
+          <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-black/80 border border-matrix/30 self-start rounded-none">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 text-xs font-semibold font-calibri transition-all rounded-none ${
+                className={`px-4 py-2 text-xs font-semibold font-calibri transition-all rounded-none glow-on-touch ${
                   activeCategory === cat
-                    ? 'bg-matrix text-slate-950 shadow-md shadow-matrix/20 font-bold'
-                    : 'text-gray-300 hover:text-white hover:bg-matrix/10'
+                    ? 'bg-matrix text-slate-950 shadow-[0_0_15px_rgba(0,204,68,0.4)] font-bold'
+                    : 'text-gray-300 hover:text-matrix hover:bg-matrix/10'
                 }`}
               >
                 {cat}
@@ -131,7 +161,7 @@ export default function Projects() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-black/70 hover:bg-black/90 text-gray-200 hover:text-matrix border border-matrix/30 text-xs font-medium font-calibri transition-all rounded-none"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-black/70 hover:bg-black/90 text-gray-200 hover:text-matrix border border-matrix/30 text-xs font-medium font-calibri transition-all rounded-none glow-on-touch"
                   >
                     <Github className="w-3.5 h-3.5 text-matrix" />
                     <span>View Repository</span>
@@ -172,7 +202,7 @@ export default function Projects() {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2.5 py-1 bg-black/70 border border-matrix/30 text-matrix text-xs font-mono font-bold rounded-none"
+                    className="px-2.5 py-1 bg-black/70 border border-matrix/30 text-matrix text-xs font-mono font-bold rounded-none glow-pill"
                   >
                     {tech}
                   </span>
